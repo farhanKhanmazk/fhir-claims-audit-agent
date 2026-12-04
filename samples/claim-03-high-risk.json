@@ -1,0 +1,152 @@
+{
+  "resourceType": "Claim",
+  "id": "CLM-DEMO-003",
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "professional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/PAT-DEMO-003"
+  },
+  "billablePeriod": {
+    "start": "2026-05-20",
+    "end": "2026-05-21"
+  },
+  "created": "2026-05-22T08:15:00Z",
+  "provider": {
+    "identifier": {
+      "system": "http://example.org/fhir/sid/provider-id",
+      "value": "PROV-DEMO-003"
+    }
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/COV-DEMO-003"
+      }
+    }
+  ],
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "Z00.0",
+            "display": "General medical examination"
+          }
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/demo-procedures",
+            "code": "IMG-MRI-SPINE",
+            "display": "MRI lumbar spine without contrast"
+          }
+        ]
+      },
+      "servicedDate": "2026-05-20",
+      "quantity": {
+        "value": 1
+      },
+      "unitPrice": {
+        "value": 2400.0,
+        "currency": "USD"
+      },
+      "net": {
+        "value": 2400.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "sequence": 2,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/demo-procedures",
+            "code": "IMG-MRI-SPINE",
+            "display": "MRI lumbar spine without contrast"
+          }
+        ]
+      },
+      "servicedDate": "2026-05-20",
+      "quantity": {
+        "value": 1
+      },
+      "unitPrice": {
+        "value": 2400.0,
+        "currency": "USD"
+      },
+      "net": {
+        "value": 2400.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "sequence": 3,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/demo-procedures",
+            "code": "IMG-CT-ABD",
+            "display": "CT abdomen with contrast"
+          }
+        ]
+      },
+      "servicedDate": "2026-05-21",
+      "quantity": {
+        "value": 1
+      },
+      "unitPrice": {
+        "value": 1800.0,
+        "currency": "USD"
+      },
+      "net": {
+        "value": 1800.0,
+        "currency": "USD"
+      },
+      "extension": [
+        {
+          "url": "http://example.org/fhir/StructureDefinition/prior-authorization-ref",
+          "valueString": "PA-12345"
+        }
+      ]
+    }
+  ],
+  "total": {
+    "value": 6600.0,
+    "currency": "USD"
+  }
+}

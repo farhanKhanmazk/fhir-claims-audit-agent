@@ -1,0 +1,131 @@
+{
+  "resourceType": "Claim",
+  "id": "CLM-DEMO-001",
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "professional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/PAT-DEMO-001"
+  },
+  "billablePeriod": {
+    "start": "2026-03-02",
+    "end": "2026-03-05"
+  },
+  "created": "2026-03-06T09:00:00Z",
+  "provider": {
+    "identifier": {
+      "system": "http://example.org/fhir/sid/provider-id",
+      "value": "PROV-DEMO-001"
+    }
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "insurer": {
+    "identifier": {
+      "system": "http://example.org/fhir/sid/insurer-id",
+      "value": "INS-DEMO-001"
+    }
+  },
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/COV-DEMO-001"
+      }
+    }
+  ],
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "S83.2",
+            "display": "Tear of meniscus, current"
+          }
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/demo-procedures",
+            "code": "CONS-ORTHO-NEW",
+            "display": "Orthopaedic consultation, new patient"
+          }
+        ]
+      },
+      "servicedDate": "2026-03-02",
+      "quantity": {
+        "value": 1
+      },
+      "unitPrice": {
+        "value": 180.0,
+        "currency": "USD"
+      },
+      "net": {
+        "value": 180.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "sequence": 2,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/CodeSystem/demo-procedures",
+            "code": "IMG-MRI-KNEE",
+            "display": "MRI knee without contrast"
+          }
+        ]
+      },
+      "servicedDate": "2026-03-04",
+      "quantity": {
+        "value": 1
+      },
+      "unitPrice": {
+        "value": 1250.0,
+        "currency": "USD"
+      },
+      "net": {
+        "value": 1250.0,
+        "currency": "USD"
+      },
+      "extension": [
+        {
+          "url": "http://example.org/fhir/StructureDefinition/prior-authorization-ref",
+          "valueString": "PA-DEMO-000123"
+        }
+      ]
+    }
+  ],
+  "total": {
+    "value": 1430.0,
+    "currency": "USD"
+  }
+}
