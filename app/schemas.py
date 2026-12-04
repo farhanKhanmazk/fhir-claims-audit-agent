@@ -2,17 +2,19 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 class ClaimAuditRequest(BaseModel):
-    claim_id: str = Field(..., example="CLM-DEMO-003")
+    claim_id: str = Field(..., json_schema_extra={"example": "CLM-DEMO-003"})
     claim_type: Literal["institutional", "oral", "pharmacy", "professional", "vision"] = "professional"
     fhir_payload: dict[str, Any] = Field(
         ...,
-        example={
+        json_schema_extra={
+            "example": {
             "resourceType": "Claim",
             "id": "CLM-DEMO-003",
             "provider": {"identifier": {"value": "PROV-DEMO-003"}},
             "diagnosis": [{"diagnosisCodeableConcept": {"coding": [{"code": "E11"}]}}],
             "item": [{"sequence": 1, "productOrService": {"coding": [{"code": "IMG-MRI-SPINE"}]}, "net": {"value": 2200, "currency": "USD"}}]
-        }
+            }
+        },
     )
 
 class ViolationFinding(BaseModel):
