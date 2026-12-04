@@ -1,5 +1,7 @@
 # FHIR Claims Audit Agent
 
+[![CI](https://github.com/farhanKhanmazk/fhir-claims-audit-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/farhanKhanmazk/fhir-claims-audit-agent/actions/workflows/ci.yml)
+
 An agentic AI service that audits HL7 FHIR R4 `Claim` resources against compliance rules before submission, and explains every issue with a risk score and a corrective JSON patch.
 
 ## Problem → Solution
@@ -36,6 +38,7 @@ graph LR
 | LLM and embeddings | Google Gemini via `langchain-google-genai` |
 | Retrieval | LangChain `InMemoryVectorStore` |
 | Data standard | HL7 FHIR R4 (`Claim` resource) |
+| Quality | pytest, pytest-cov, Ruff, GitHub Actions |
 | Packaging | Docker |
 
 ## Quickstart
@@ -73,9 +76,20 @@ docker build -t fhir-claims-audit-agent .
 docker run -p 8000:8000 --env-file .env fhir-claims-audit-agent
 ```
 
+## Testing
+
+```bash
+pip install -r requirements-dev.txt
+ruff check . && ruff format --check .
+pytest --cov                       # offline: no API key needed, fails below 80% coverage
+pytest -m live                     # optional: audits the samples with the real Gemini API
+```
+
+The default suite mocks the LLM, the embeddings and the graph, and it removes API keys from the environment, so it runs anywhere. CI runs lint, tests with coverage, and a Docker build with a `/health` smoke test on every push and pull request to `main`.
+
 ## Example Response
 
-Response for `samples/claim-03-high-risk.json` (trimmed to two of four findings):
+Response for `samples/claim-03-high-risk.json` (trimmed to two of three findings):
 
 ```json
 {
@@ -83,37 +97,32 @@ Response for `samples/claim-03-high-risk.json` (trimmed to two of four findings)
   "risk_score": 85,
   "status": "HIGH_REJECTION_RISK",
   "retrieved_rules_applied": [
-    "# Rule CLM-007: Duplicate Line Items",
     "# Rule CLM-001: Prior Authorization for High-Cost Line Items",
+    "# Rule CLM-007: Duplicate Line Items",
     "# Rule CLM-002: Provider and Insurer Identification",
-    "# Rule CLM-004: Line Item Net Amount Arithmetic"
+    "# Rule CLM-003: Diagnosis Required"
   ],
   "findings": [
     {
       "rule_id": "CLM-001",
       "rejection_code": "PA-001",
       "severity": "HIGH",
-      "explanation": "Line item 1 has a net amount of 2400.0 USD (> 1000) but is missing the prior-authorization reference extension matching pattern PA-DEMO-######.",
+      "explanation": "Claim line items 1, 2, and 3 have a net value exceeding 1000.00 USD, but the preAuthRef 'PA-12345' is malformed and does not follow the required pattern 'PA-DEMO-' followed by six digits.",
       "json_patch_suggestion": {
-        "op": "add",
-        "path": "/item/0/extension",
-        "value": [
-          {
-            "url": "http://example.org/fhir/StructureDefinition/prior-authorization-ref",
-            "valueString": "PA-DEMO-000123"
-          }
-        ]
+        "op": "replace",
+        "path": "/insurance/0/preAuthRef/0",
+        "value": "PA-DEMO-000123"
       }
     },
     {
       "rule_id": "CLM-007",
       "rejection_code": "DUP-007",
       "severity": "MEDIUM",
-      "explanation": "Line item 2 is a duplicate of line item 1, sharing the same productOrService code (IMG-MRI-SPINE), servicedDate (2026-05-20), and unitPrice (2400.0).",
+      "explanation": "Item sequence 2 is a duplicate of item sequence 1, having the same productOrService code (IMG-MRI-SPINE), servicedDate (2026-05-20), and unitPrice (2400.0).",
       "json_patch_suggestion": { "op": "remove", "path": "/item/1" }
     }
   ],
-  "latency_ms": 11120.85
+  "latency_ms": 10711.54
 }
 ```
 
@@ -130,8 +139,12 @@ app/
 data/
   claim_rules.md     Rule book, one "# Rule <ID>: <title>" section per rule
 samples/             Synthetic FHIR R4 Claim resources
+tests/               Offline pytest suite (+ opt-in live tests)
+.github/workflows/   CI: ruff, pytest with coverage, Docker build
 Dockerfile
-requirements.txt
+pyproject.toml       Ruff, pytest and coverage settings
+requirements.txt     Runtime dependencies (pinned)
+requirements-dev.txt Test and lint dependencies
 .env.example
 ```
 
@@ -139,7 +152,7 @@ To change the rules, edit `data/claim_rules.md`. Each rule must start with a `# 
 
 ## Roadmap
 
-- [ ] Unit and API tests with GitHub Actions CI
+- [x] Unit and API tests with GitHub Actions CI
 - [ ] Evaluation harness measuring finding precision and recall against labelled claims
 - [ ] Self-check loop that validates the model's findings and patches before returning them
 - [ ] Persistent vector store instead of re-embedding the rules on startup
