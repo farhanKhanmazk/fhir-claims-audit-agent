@@ -1,7 +1,7 @@
 > These rules are illustrative and invented for demo purposes. They do not reflect the policy of any real payer, regulator or jurisdiction.
 
 # Rule CLM-001: Prior Authorization for High-Cost Line Items
-Severity: HIGH. Any claim item with `net.value` greater than 1000 must carry a prior-authorization reference in `item.extension`. The extension must use the url `http://example.org/fhir/StructureDefinition/prior-authorization-ref` and a `valueString` matching the pattern `PA-DEMO-` followed by six digits (for example `PA-DEMO-000123`). A missing or malformed reference is reported with rejection code `PA-001`.
+Severity: HIGH. Any claim item with `net.value` greater than 1000 must be covered by a prior-authorization reference. The reference is read from `insurance.preAuthRef` (which covers every item on the claim) or from an `item.extension` whose url is `http://example.org/fhir/StructureDefinition/prior-authorization-ref` (`valueString`). Extensions with any other url do not count. The reference must match the pattern `PA-DEMO-` followed by six digits (for example `PA-DEMO-000123`). A missing or malformed reference is reported with rejection code `PA-001`.
 
 # Rule CLM-002: Provider and Insurer Identification
 Severity: HIGH. The claim must identify both the billing provider and the insurer. `provider.identifier.value` and `insurer.identifier.value` must both be present and non-empty. A missing provider or insurer identifier is reported with rejection code `ID-002`.

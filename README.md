@@ -23,7 +23,7 @@ graph LR
     E --> F[Risk score, status and JSON patches]
 ```
 
-1. **Extract features**: summarises the provider and insurer identifiers, diagnosis codes and line items (code, net amount, prior-auth extension).
+1. **Extract features**: summarises the provider and insurer identifiers, diagnosis codes and line items (code, service date, quantity, unit price, net amount, currency and prior-authorization references from `insurance.preAuthRef` or a named item extension).
 2. **RAG rule retrieval**: embeds the rule book with `gemini-embedding-001` into an in-memory vector store and retrieves the rules most relevant to the claim summary.
 3. **Structured audit**: a Gemini chat model audits the full claim against the retrieved rules only. Its output is parsed into typed Pydantic models: risk score (0–100), status and findings with JSON patch suggestions.
 
@@ -64,7 +64,7 @@ jq '{claim_id: .id, fhir_payload: .}' samples/claim-03-high-risk.json \
 |---|---|---|
 | `samples/claim-01-clean.json` | Complete claim with a valid prior authorization | `APPROVED_FOR_SUBMISSION` |
 | `samples/claim-02-minor-issues.json` | Arithmetic error, service date outside the billable period, missing currency | `REQUIRES_CORRECTION` |
-| `samples/claim-03-high-risk.json` | No insurer, missing or malformed prior authorization, duplicate imaging line | `HIGH_REJECTION_RISK` |
+| `samples/claim-03-high-risk.json` | No insurer, malformed prior-authorization reference, duplicate imaging line | `HIGH_REJECTION_RISK` |
 
 ### Docker
 
