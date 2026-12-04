@@ -16,9 +16,7 @@ def make_claim(**overrides) -> dict:
         "provider": {"identifier": {"value": "PROV-TEST-001"}},
         "insurer": {"identifier": {"value": "INS-TEST-001"}},
         "insurance": [{"sequence": 1, "focal": True, "coverage": {"reference": "Coverage/C1"}}],
-        "diagnosis": [
-            {"sequence": 1, "diagnosisCodeableConcept": {"coding": [{"code": "J06.9"}]}}
-        ],
+        "diagnosis": [{"sequence": 1, "diagnosisCodeableConcept": {"coding": [{"code": "J06.9"}]}}],
         "item": [
             {
                 "sequence": 1,

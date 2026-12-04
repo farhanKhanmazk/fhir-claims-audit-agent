@@ -53,7 +53,9 @@ def test_health(client):
 
 
 def test_valid_claim_returns_report(client, fake_graph, minor_claim):
-    response = client.post(AUDIT_URL, json={"claim_id": "CLM-DEMO-002", "fhir_payload": minor_claim})
+    response = client.post(
+        AUDIT_URL, json={"claim_id": "CLM-DEMO-002", "fhir_payload": minor_claim}
+    )
 
     assert response.status_code == 200
     report = ClaimAuditReport.model_validate(response.json())
