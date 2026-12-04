@@ -45,7 +45,10 @@
       "focal": true,
       "coverage": {
         "reference": "Coverage/COV-DEMO-001"
-      }
+      },
+      "preAuthRef": [
+        "PA-DEMO-000123"
+      ]
     }
   ],
   "diagnosis": [
@@ -115,13 +118,7 @@
       "net": {
         "value": 1250.0,
         "currency": "USD"
-      },
-      "extension": [
-        {
-          "url": "http://example.org/fhir/StructureDefinition/prior-authorization-ref",
-          "valueString": "PA-DEMO-000123"
-        }
-      ]
+      }
     }
   ],
   "total": {
